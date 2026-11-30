@@ -472,6 +472,522 @@ body{background:#e8ecef;color:#27313d}
 .coach-card-content{padding:0 15px 15px}
 .coach-card-content p,.coach-card-content li{font-size:12px;line-height:1.6;color:#5f5b78}
 .coach-card-content ul{padding-left:18px;margin:7px 0}
+
+/* Student module rows styled to match the requested score-list reference */
+.module-picker{display:flex;flex-direction:column;gap:0;margin:12px 0 18px}
+.picker-card{width:100%;min-height:0;display:flex;align-items:center;gap:15px;padding:16px 15px;background:#fff;border:1px solid #e1e5e9;border-radius:0;text-align:left;color:var(--ink);box-shadow:none;transition:background .18s,border-color .18s}
+.picker-card:first-child{border-radius:15px 15px 0 0}
+.picker-card:last-child{border-radius:0 0 15px 15px}
+.picker-card:only-child{border-radius:15px}
+.picker-card+.picker-card{border-top:0}
+.picker-card:hover{background:#fbfcfd;border-color:#d6dce2;filter:none;transform:none}
+.picker-card .picker-icon{width:55px;height:55px;flex:0 0 55px;border-radius:12px;background:#f0f2f4;color:#354253;display:grid;place-items:center;font-size:23px}
+.picker-card>span:nth-child(2){display:block;flex:1;min-width:0}
+.picker-card b{display:block;color:#202b36;font-size:16px;line-height:1.35;font-weight:650}
+.picker-card small{display:block;color:#75818d;font-size:12px;line-height:1.5;margin-top:5px}
+.picker-card .module-status{display:block;margin-top:6px;font-size:13px;font-weight:500;color:#77818d}
+.picker-card .module-score{flex:0 0 auto;margin-left:auto;color:#354253;font-size:24px;font-weight:600;white-space:nowrap}
+.picker-card.module-completed{border:1px solid #e1e5e9!important;background:#fff!important;box-shadow:none!important}
+.picker-card.module-completed .picker-icon{background:#e2f3e9!important;color:#218653!important}
+.picker-card.module-completed b{color:#202b36!important}
+.picker-card.module-completed .module-status{color:#218653!important;font-weight:600}
+.picker-card.module-completed .module-score{color:#218653}
+@media(max-width:520px){.picker-card{gap:10px;padding:13px 11px}.picker-card .picker-icon{width:45px;height:45px;flex-basis:45px}.picker-card b{font-size:14px}.picker-card small{font-size:10px}.picker-card .module-score{font-size:19px}}
+
+/* Student module completion markers and level-based progress */
+.module-finish-mark{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:5px 9px;border-radius:20px;background:#e8f4ec;color:#28734a;font-size:10px;font-weight:800}
+.module-finish-mark.pending{background:#f0f2f4;color:#7b8792}
+.picker-card.picker-card.module-completed{
+ border:2px solid #65a77b!important;
+ background:#eaf7ee!important;
+ box-shadow:0 2px 8px rgba(39,115,70,.10);
+}
+.picker-card.module-completed .picker-icon{
+ background:#d2eedb!important;color:#247344;font-weight:900;
+}
+.picker-card.module-completed b{color:#236b3d!important}
+.picker-card.module-completed .module-status{
+ color:#176b36!important;font-weight:900;
+}
+.picker-card .module-status{display:inline-block;margin-top:5px;font-size:9px;font-weight:800;color:#7c8791}
+.picker-card.module-completed .module-status{color:#28734a}
+.module-finish-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.module-finish-actions .module-finish-mark{margin:0}
+.cefr-progress-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px;margin-top:12px}
+.cefr-progress-item{padding:13px;border:1px solid #e1e6e9;border-radius:12px;background:#fff}
+.cefr-progress-item h4{margin:0 0 10px;color:#46596d;font-size:13px}
+.cefr-progress-skill{margin:8px 0}
+.cefr-progress-skill .module-meta{font-size:10px;margin-bottom:5px}
+.cefr-progress-skill .tinybar{height:7px}
+.cefr-progress-note{font-size:9px;color:#84909b;margin-top:5px}
+.conversation-start-prompt{padding:12px 14px;margin:10px 0;border-left:4px solid #b58a55;border-radius:0 10px 10px 0;background:#f5f7f8;color:#455363;font-size:12px;line-height:1.6}
+.conversation-start-prompt b{display:block;margin-bottom:4px;color:#354253}
+@media(max-width:520px){.cefr-progress-grid{grid-template-columns:1fr}}
+
+
+
+/* Compact two-column module list + responsive layouts for laptop, tablet and phone */
+.module-picker{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;
+  margin:10px 0 16px!important;
+  align-items:stretch;
+}
+.module-picker .picker-card{
+  min-width:0;
+  min-height:76px;
+  height:100%;
+  padding:10px 11px;
+  gap:10px;
+  border:1px solid #e1e5e9!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  display:flex;
+  align-items:center;
+}
+.module-picker .picker-card+.picker-card{border-top:1px solid #e1e5e9!important}
+.module-picker .picker-card .picker-icon{
+  width:40px;height:40px;flex:0 0 40px;
+  border-radius:10px;font-size:19px;
+}
+.module-picker .picker-card>span:nth-child(2){
+  flex:1 1 auto;min-width:0;
+}
+.module-picker .picker-card b{
+  font-size:13px;line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.module-picker .picker-card small{
+  font-size:10px;line-height:1.3;margin-top:3px;
+}
+.module-picker .picker-card .module-status{
+  font-size:10px;line-height:1.2;margin-top:4px;
+}
+.module-picker .picker-card .module-score{
+  flex:0 0 auto;margin-left:4px;
+  font-size:18px;font-weight:600;
+}
+.module-picker .picker-card.module-completed{
+  border:1px solid #dce8df!important;
+  background:#fff!important;
+}
+.module-picker .picker-card:hover{
+  background:#fbfcfd!important;
+  border-color:#cbd5dc!important;
+}
+.cefr-group{margin:10px 0 16px}
+.cefr-heading{font-size:12px;margin-bottom:7px}
+
+/* Laptop and wide tablet */
+@media (min-width:761px) and (max-width:1100px){
+  .app-shell{grid-template-columns:170px minmax(0,1fr);gap:10px;padding:10px}
+  .sidebar{padding:14px 5px}
+  .brand{font-size:24px;padding:8px 10px 22px}
+  .main-panel{padding:20px}
+  .module-picker{gap:8px!important}
+  .module-picker .picker-card{padding:9px}
+  .module-picker .picker-card b{font-size:12px}
+}
+
+/* Tablet portrait and smaller screens */
+@media (max-width:760px){
+  .app-shell{margin:0;padding:8px;border-radius:0;display:block;min-height:100vh}
+  .sidebar{
+    min-height:0;width:100%;padding:5px 3px;
+    flex-direction:row;align-items:center;gap:4px;
+    overflow-x:auto;overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+  }
+  .brand{font-size:19px;padding:7px 9px;flex:0 0 auto}
+  .nav{width:auto;flex:0 0 auto;padding:10px 11px;margin:0;font-size:11px}
+  .nav .ico{display:inline-block;width:auto}
+  .main-panel{min-height:calc(100vh - 75px);padding:16px;border-radius:17px}
+  .topbar{gap:8px;margin-bottom:17px}
+  .welcome h1{font-size:19px}
+  .welcome-avatar{width:44px;height:44px;font-size:24px}
+  .content-grid{grid-template-columns:minmax(0,1fr)}
+  .right-panel{display:none}
+  .speaking-layout{grid-template-columns:minmax(0,1fr)}
+  .conversation-side{display:block}
+  .module-picker{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .level-selector{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* Phones: retain compact rows and switch to one readable column */
+@media (max-width:540px){
+  .app-shell{padding:0}
+  .sidebar{padding:5px 7px}
+  .main-panel{padding:13px;border-radius:0;min-height:calc(100vh - 65px)}
+  .topbar{align-items:center}
+  .welcome{gap:9px}
+  .welcome h1{font-size:17px}
+  .welcome p{font-size:10px}
+  .welcome-avatar{width:39px;height:39px;border-radius:12px}
+  .top-actions{gap:5px}
+  .profile-mini{display:none}
+  .section-heading{align-items:flex-start;flex-direction:column}
+  .search{width:100%}
+  .module-picker{grid-template-columns:minmax(0,1fr)!important;gap:7px!important}
+  .module-picker .picker-card{min-height:70px;padding:9px 10px}
+  .module-picker .picker-card .picker-icon{width:38px;height:38px;flex-basis:38px}
+  .module-picker .picker-card b{font-size:13px}
+  .module-picker .picker-card .module-score{font-size:17px}
+  .level-selector{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .level-button{padding:10px 6px;font-size:11px}
+  .panel-card{padding:13px}
+  .reading-text{font-size:13px;padding:12px}
+  .page-title h2{font-size:20px}
+  .admin-nav-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .conversation-side{display:none}
+  .chat-window{height:280px}
+}
+
+/* Very narrow phones */
+@media (max-width:360px){
+  .nav{padding:9px;font-size:10px}
+  .brand{font-size:17px}
+  .main-panel{padding:10px}
+  .module-picker .picker-card{gap:8px}
+  .module-picker .picker-card b{font-size:12px}
+  .module-picker .picker-card small{font-size:9px}
+}
+
+/* Comfortable touch interaction and safe-width media */
+button,a,input,select,textarea{touch-action:manipulation}
+img,video,canvas,svg{max-width:100%}
+input,select,textarea{max-width:100%}
+
+
+
+/* Persistent left navigation rail while the page content scrolls */
+@media (min-width:761px){
+ .app-shell{align-items:start}
+ .sidebar{
+   position:sticky!important;top:17px!important;
+   height:calc(100vh - 34px)!important;min-height:0!important;
+   overflow-y:auto;overscroll-behavior:contain;
+   align-self:start;scrollbar-width:thin;
+ }
+ .main-panel{min-width:0}
+}
+.cefr-mobile-filter{display:none}
+
+/* Listening response signal */
+.listening-turn-prompt{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding:9px 11px;margin:0 0 9px;border:1px solid #e5e7eb;
+ border-radius:12px;background:#f8fafc;
+}
+.turn-prompt-copy{font-size:11px;line-height:1.35;color:#596273}
+#answerSignalBtn{
+ flex:0 0 auto;padding:9px 12px;border-radius:10px;
+ background:#e8edf2;color:#334155;font-size:11px;font-weight:700;
+}
+#answerSignalBtn:disabled{opacity:.55;cursor:not-allowed}
+#answerSignalBtn.ready-to-answer{
+ background:#147d4b;color:#fff;opacity:1;
+ animation:answerSignalPulse 1.5s ease-in-out infinite;
+}
+@keyframes answerSignalPulse{
+ 0%,100%{box-shadow:0 0 0 0 #15965b35}
+ 50%{box-shadow:0 0 0 5px #15965b18}
+}
+.listening-turn-prompt.awaiting-answer{
+ background:#effaf3;border-color:#b9e4c8;
+}
+@media (max-width:760px){
+ /* Keep the menu vertical on the left; it no longer moves to the bottom. */
+ .app-shell{
+   display:grid!important;grid-template-columns:66px minmax(0,1fr)!important;
+   gap:8px!important;padding:8px!important;margin:0!important;
+   border-radius:0!important;align-items:start;
+ }
+ .sidebar{
+   position:sticky!important;top:8px!important;left:auto!important;
+   width:66px!important;height:calc(100dvh - 16px)!important;
+   min-height:0!important;padding:8px 4px!important;
+   display:flex!important;flex-direction:column!important;
+   align-items:stretch!important;gap:5px!important;
+   overflow-x:hidden!important;overflow-y:auto!important;
+   border-radius:16px;z-index:20;overscroll-behavior:contain;
+ }
+ .brand{font-size:14px!important;letter-spacing:-.5px!important;padding:8px 2px 14px!important;text-align:center}
+ .nav-label,.side-note,.side-spacer{display:none!important}
+ .nav{
+   width:100%!important;min-width:0!important;
+   display:flex!important;flex-direction:column!important;
+   justify-content:center!important;align-items:center!important;
+   gap:3px!important;padding:9px 2px!important;margin:0!important;
+   border-radius:10px!important;font-size:8px!important;line-height:1.1!important;
+   text-align:center!important;white-space:normal!important;
+ }
+ .nav .ico{display:block!important;width:auto!important;font-size:17px!important}
+ .admin-sidebar-subnav{display:none!important}
+ .main-panel{
+   min-width:0!important;padding:13px!important;
+   border-radius:16px!important;min-height:calc(100dvh - 16px)!important;
+ }
+ .topbar{flex-wrap:wrap}
+ .cefr-mobile-filter{
+   display:flex!important;align-items:center;gap:8px;
+   width:100%;font-size:11px;font-weight:700;color:#596273;
+   margin:8px 0 10px;
+ }
+ .cefr-mobile-filter select{
+   flex:1;min-width:0;padding:10px 12px;border:1px solid #d8dee6;
+   border-radius:10px;background:#fff;color:#172033;font-size:12px;
+ }
+ #readingLevelButtons,#speakingLevelButtons{display:none!important}
+ .listening-turn-prompt{align-items:stretch;flex-direction:column}
+ #answerSignalBtn{width:100%;min-height:40px}
+}
+@media (max-width:420px){
+ .app-shell{grid-template-columns:54px minmax(0,1fr)!important;gap:6px!important;padding:5px!important}
+ .sidebar{width:54px!important;top:5px!important;height:calc(100dvh - 10px)!important;padding:6px 3px!important}
+ .brand{font-size:12px!important}
+ .nav{font-size:7px!important;padding:8px 1px!important}
+ .nav .ico{font-size:16px!important}
+ .main-panel{padding:10px!important;min-height:calc(100dvh - 10px)!important}
+}
+
+
+/* REAP-Bot: remove duplicate topic controls because the CEFR picker already filters the selected area */
+#speakingPractice .conversation-settings {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+#speakingPractice .conversation-settings label:nth-child(2),
+#speakingPractice #topicHelp,
+#speakingPractice .topic-grid,
+#speakingPractice #otherTopicWrap {
+  display: none !important;
+}
+
+
+/* Mobile/tablet REAP-Bot compact mode: fit the conversation controls into the chat column.
+   Desktop layout is intentionally untouched. */
+@media (max-width:760px){
+ #speakingPractice .speaking-layout{display:block!important}
+ #speakingPractice .conversation-side{display:contents!important}
+ #speakingPractice .robot-stage,
+ #speakingPractice .conversation-side h3,
+ #speakingPractice .conversation-side>p{display:none!important}
+ #speakingPractice .chat-card{display:flex!important;flex-direction:column;gap:5px}
+ #speakingPractice .chat-top{padding:8px 10px;gap:8px}
+ #speakingPractice .bot-face{width:34px;height:34px;border-radius:10px;font-size:21px}
+ #speakingPractice .chat-top b{font-size:12px}
+ #speakingPractice .chat-top small{font-size:9px}
+ #speakingPractice .chat-window{height:clamp(105px,22dvh,170px)!important;min-height:105px;padding:9px;gap:7px}
+ #speakingPractice .bubble-msg{font-size:11px;padding:8px 10px;line-height:1.35}
+ #speakingPractice .listening-turn-prompt{flex-direction:row!important;align-items:center!important;gap:6px;padding:6px;margin:0!important}
+ #speakingPractice .turn-prompt-copy{font-size:9px;line-height:1.25;flex:1}
+ #speakingPractice #answerSignalBtn{width:auto!important;min-height:34px;padding:6px 8px;font-size:9px}
+ #speakingPractice .chat-compose{padding:6px;gap:5px}
+ #speakingPractice .chat-compose input{padding:8px;font-size:11px}
+ #speakingPractice .chat-compose button{padding:8px 10px;font-size:10px}
+ #speakingPractice .voice-controls{gap:5px;margin:3px 0!important}
+ #speakingPractice .voice-controls button{padding:8px 5px;font-size:10px}
+ #speakingPractice .voice-status{font-size:9px!important;padding:6px;margin:3px 0!important;line-height:1.3}
+ #speakingPractice .conversation-settings{grid-template-columns:1fr!important;gap:5px!important;margin:5px 0!important}
+ #speakingPractice .conversation-settings label{font-size:9px;gap:3px}
+ #speakingPractice .conversation-settings select{padding:7px;font-size:10px}
+}
+@media (max-width:420px){
+ #speakingPractice .chat-window{height:clamp(95px,18dvh,145px)!important;min-height:95px}
+ #speakingPractice .chat-top{padding:7px}
+ #speakingPractice .chat-compose input{font-size:10px}
+ #speakingPractice .voice-controls button{font-size:9px;padding:7px 4px}
+}
+
+
+/* Final responsive refinement: mobile/tablet only. Desktop styles remain unchanged. */
+@media (max-width:800px){
+  /* Login overlay: remove any underlying portal navigation from view */
+  body:has(#loginScreen:not(.hidden)) .app-shell{display:none!important}
+  #loginScreen:not(.hidden){position:fixed!important;inset:0!important;z-index:99999!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow-y:auto!important;padding:12px!important;box-sizing:border-box!important}
+  #loginScreen .login-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;gap:12px!important;width:100%!important;max-width:760px!important;margin:auto!important;padding:0!important}
+  #loginScreen .login-box{grid-column:1!important;grid-row:1!important;max-width:none!important;min-width:0!important;padding:clamp(10px,2vw,18px)!important;border-radius:18px!important;box-sizing:border-box!important}
+  #loginScreen .login-intro{grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-width:0!important;padding:5px!important;gap:5px!important;color:var(--ink)!important}
+  #loginScreen .login-brand{order:0!important;text-align:center!important;font-size:clamp(20px,4vw,29px)!important;line-height:1.15!important;color:var(--ink)!important;margin:0!important}
+  #loginScreen .login-brand span{font-size:clamp(8px,1.6vw,11px)!important;letter-spacing:2px!important;color:var(--muted)!important}
+  #loginScreen .login-bot-stage{order:1!important;display:grid!important;place-items:center!important;position:relative!important;width:min(100%,190px)!important;height:clamp(130px,28vw,200px)!important;max-height:200px!important;margin:3px auto!important;overflow:hidden!important;flex:none!important;border-radius:50%!important}
+  #loginScreen .login-robot{position:relative!important;transform:scale(.68)!important;transform-origin:center center!important;margin:0!important}
+  #loginScreen .login-intro-copy{order:2!important;position:static!important;width:100%!important;max-width:100%!important;margin:0!important;text-align:center!important}
+  #loginScreen .login-intro-copy h2{font-size:clamp(14px,2.6vw,20px)!important;line-height:1.2!important;margin:2px 0!important;color:var(--ink)!important}
+  #loginScreen .login-intro-copy p{font-size:clamp(9px,1.8vw,12px)!important;line-height:1.4!important;color:var(--muted)!important;margin:2px auto 6px!important}
+  #loginScreen .login-feature-cards{order:3!important;display:grid!important;grid-template-columns:1fr!important;width:100%!important;gap:5px!important;margin:2px 0!important}
+  #loginScreen .login-feature-card{display:grid!important;grid-template-columns:30px minmax(0,1fr)!important;align-items:center!important;gap:4px!important;padding:7px!important;min-width:0!important;text-align:left!important;border-radius:10px!important}
+  #loginScreen .login-feature-card b{font-size:clamp(9px,1.8vw,11px)!important;line-height:1.25!important}
+  #loginScreen .login-feature-card small{display:block!important;font-size:8px!important;line-height:1.2!important}
+  #loginScreen .login-feature-icon{grid-row:1/3!important;font-size:17px!important}
+  #loginScreen .login-feature-detail{order:4!important;font-size:clamp(8px,1.7vw,10px)!important;line-height:1.4!important;padding:7px!important;margin:3px 0!important;width:100%!important}
+  #loginScreen .login-security-row{order:5!important;font-size:8px!important;line-height:1.35!important;margin:3px 0!important;text-align:center!important}
+  #loginScreen .login-box h1{font-size:clamp(18px,3vw,24px)!important;line-height:1.2!important;margin:5px 0!important}
+  #loginScreen .login-kicker{font-size:8px!important;line-height:1.35!important;margin-bottom:6px!important}
+  #loginScreen .login-subtitle{font-size:10px!important;line-height:1.4!important;margin:4px 0 8px!important}
+  #loginScreen .field{margin:8px 0!important;gap:4px!important}
+  #loginScreen .field label{font-size:10px!important}
+  #loginScreen input{box-sizing:border-box!important;width:100%!important;min-width:0!important;font-size:11px!important;padding:9px!important}
+  #loginScreen .password-field input{padding-right:48px!important}
+  #loginScreen .password-toggle{font-size:9px!important;padding:5px 6px!important}
+  #loginScreen .login-options{display:flex!important;flex-wrap:wrap!important;gap:5px!important;font-size:8px!important;margin:6px 0 8px!important}
+  #loginScreen .login-submit{width:100%!important;min-height:40px!important;font-size:11px!important;padding:9px!important}
+  #loginScreen .login-note,#loginScreen #loginError{font-size:9px!important;line-height:1.35!important;padding:7px!important;margin-top:7px!important;overflow-wrap:anywhere!important}
+  #loginScreen .login-footnote{font-size:8px!important;line-height:1.35!important;margin-top:7px!important}
+
+  /* Speaking workspace: chat on the left; bot and controls in a compact right column */
+  #speakingPractice .speaking-layout{display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;gap:8px!important;align-items:start!important}
+  #speakingPractice .chat-card{min-width:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+  #speakingPractice .chat-top{padding:8px!important;gap:6px!important}
+  #speakingPractice .bot-face{width:31px!important;height:31px!important;flex:0 0 31px!important;font-size:20px!important}
+  #speakingPractice .chat-top b{font-size:10px!important;line-height:1.25!important}
+  #speakingPractice .chat-top small{font-size:8px!important}
+  #speakingPractice .chat-window{height:clamp(150px,32dvh,260px)!important;min-height:150px!important;padding:8px!important;gap:7px!important}
+  #speakingPractice .bubble-msg{max-width:96%!important;font-size:10px!important;line-height:1.4!important;padding:8px!important;overflow-wrap:anywhere!important}
+  #speakingPractice .listening-turn-prompt{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;padding:6px!important}
+  #speakingPractice .turn-prompt-copy{font-size:9px!important;line-height:1.35!important}
+  #speakingPractice #answerSignalBtn{width:100%!important;min-height:34px!important;padding:6px!important;font-size:9px!important}
+  #speakingPractice .chat-compose{padding:6px!important;gap:5px!important}
+  #speakingPractice .chat-compose input{min-width:0!important;padding:8px!important;font-size:10px!important}
+  #speakingPractice .chat-compose button{padding:8px!important;font-size:10px!important}
+  #speakingPractice .conversation-side{display:block!important;min-width:0!important;width:auto!important;padding:7px!important;text-align:center!important;box-sizing:border-box!important;border-radius:15px!important}
+  #speakingPractice .robot-stage{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-height:0!important;padding:5px!important;margin:0 0 5px!important;overflow:hidden!important}
+  #speakingPractice .robot-avatar.human-avatar{width:105px!important;height:115px!important;transform:scale(.58)!important;transform-origin:top center!important;margin:0 0 -43px!important}
+  #speakingPractice .robot-caption{font-size:8px!important;line-height:1.25!important;margin:0!important;padding:3px!important}
+  #speakingPractice .conversation-side h3{font-size:11px!important;line-height:1.25!important;margin:4px 0!important}
+  #speakingPractice .conversation-side>p{font-size:8px!important;line-height:1.35!important;margin:3px 0 5px!important}
+  #speakingPractice .voice-controls{display:grid!important;grid-template-columns:1fr!important;gap:5px!important;margin:5px 0!important}
+  #speakingPractice .voice-controls button{width:100%!important;min-width:0!important;min-height:36px!important;padding:7px 4px!important;font-size:9px!important;line-height:1.25!important;white-space:normal!important}
+  #speakingPractice .voice-status{font-size:8px!important;line-height:1.35!important;padding:6px!important;margin:4px 0!important;overflow-wrap:anywhere!important}
+  #speakingPractice .conversation-settings{display:grid!important;grid-template-columns:1fr!important;gap:5px!important;margin:5px 0!important}
+  #speakingPractice .conversation-settings label{font-size:8px!important;gap:3px!important}
+  #speakingPractice .conversation-settings select{width:100%!important;min-width:0!important;padding:7px!important;font-size:9px!important}
+}
+@media (max-width:420px){
+  #loginScreen:not(.hidden){padding:7px!important}
+  #loginScreen .login-layout{gap:7px!important}
+  #loginScreen .login-box{padding:9px!important}
+  #loginScreen .login-bot-stage{height:clamp(105px,32vw,140px)!important}
+  #loginScreen .login-robot{transform:scale(.52)!important}
+  #loginScreen .login-feature-card{padding:5px!important}
+  #loginScreen .login-feature-card small{font-size:7px!important}
+  #speakingPractice .speaking-layout{grid-template-columns:minmax(0,1.08fr) minmax(0,.82fr)!important;gap:6px!important}
+  #speakingPractice .chat-window{height:clamp(135px,30dvh,220px)!important;min-height:135px!important}
+  #speakingPractice .chat-top b{font-size:9px!important}
+  #speakingPractice .robot-avatar.human-avatar{transform:scale(.52)!important;margin-bottom:-48px!important}
+  #speakingPractice .voice-controls button{font-size:8px!important;min-height:34px!important}
+}
+
+/* Mobile/tablet-only cleanup: preserve desktop/laptop styles. */
+@media (max-width: 900px) {
+  /* Students must not see admin navigation or controls. Admin users retain them. */
+  .app-shell:not(.admin-mode) .admin-only { display: none !important; }
+  .app-shell:not(.admin-mode) [data-page="admin"] { display: none !important; }
+}
+
+/* Mobile/tablet ADMIN navigation fix: restore the admin action links that were
+   hidden by the compact student sidebar rules. Desktop styles are untouched. */
+@media (max-width: 760px) {
+  .app-shell.admin-mode .admin-sidebar-subnav {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    margin: 4px 2px 8px !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  .app-shell.admin-mode .admin-sidebar-subnav .admin-side-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    padding: 6px 3px !important;
+    gap: 3px !important;
+    text-align: center !important;
+    font-size: 8px !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
+  }
+  .app-shell.admin-mode .admin-sidebar-subnav .admin-side-link > span {
+    width: auto !important;
+    font-size: 14px !important;
+  }
+  /* Hide student-only navigation when logged in as an administrator. */
+  .app-shell.admin-mode .student-only { display: none !important; }
+}
+@media (max-width: 420px) {
+  .app-shell.admin-mode .admin-sidebar-subnav .admin-side-link {
+    min-height: 39px !important;
+    font-size: 7px !important;
+  }
+}
+
+/* Admin workspace: phone/tablet fit and prevent form overflow. Desktop unchanged. */
+@media (max-width: 760px) {
+  .app-shell.admin-mode {
+    display: grid !important;
+    grid-template-columns: 72px minmax(0, 1fr) !important;
+    gap: 6px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .app-shell.admin-mode > .sidebar {
+    width: 72px !important; min-width: 0 !important; max-width: 72px !important;
+    box-sizing: border-box !important; padding: 5px 3px !important;
+    display: flex !important; flex-direction: column !important; align-items: stretch !important;
+    overflow-x: hidden !important; overflow-y: auto !important;
+  }
+  .app-shell.admin-mode > .sidebar .brand {font-size: 12px !important; padding: 5px 2px 10px !important;text-align:center!important;letter-spacing:0!important;}
+  .app-shell.admin-mode > .sidebar .nav {width:100%!important;min-width:0!important;box-sizing:border-box!important;white-space:normal!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;text-align:center!important;padding:7px 2px!important;margin:2px 0!important;font-size:8px!important;line-height:1.15!important;gap:2px!important;}
+  .app-shell.admin-mode > .sidebar .nav .ico {display:block!important;width:auto!important;font-size:13px!important;}
+  .app-shell.admin-mode > .sidebar .admin-sidebar-subnav {width:100%!important;box-sizing:border-box!important;}
+  .app-shell.admin-mode > .sidebar .admin-sidebar-subnav .admin-side-link {width:100%!important;box-sizing:border-box!important;min-width:0!important;overflow-wrap:anywhere!important;}
+  .app-shell.admin-mode > .main-panel,
+  .app-shell.admin-mode .main-panel {width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:9px!important;box-sizing:border-box!important;overflow-x:hidden!important;}
+  #adminPage, #adminPage .admin-workspace, #adminPage .admin-section, #adminPage .panel-card {min-width:0!important;max-width:100%!important;box-sizing:border-box!important;}
+  #adminPage .admin-workspace {padding:9px!important;border-radius:12px!important;}
+  #adminPage .admin-section-heading h3 {font-size:15px!important;line-height:1.3!important;overflow-wrap:anywhere!important;}
+  #adminPage .admin-section-heading p {font-size:11px!important;line-height:1.4!important;overflow-wrap:anywhere!important;}
+  #adminPage .panel-card {padding:10px!important;margin:8px 0!important;}
+  #adminPage .admin-form {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;width:100%!important;}
+  #adminPage .admin-form > *, #adminPage .field {min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;}
+  #adminPage input, #adminPage select, #adminPage textarea, #adminPage button {max-width:100%!important;min-width:0!important;box-sizing:border-box!important;}
+  #adminPage input, #adminPage select, #adminPage textarea {width:100%!important;}
+  #adminPage textarea {resize:vertical!important;}
+  #adminPage .table-wrap {width:100%!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important;}
+  #adminPage .admin-nav-grid {grid-template-columns:minmax(0,1fr)!important;}
+}
+@media (max-width: 420px) {
+  .app-shell.admin-mode {grid-template-columns:66px minmax(0,1fr)!important;}
+  .app-shell.admin-mode > .sidebar {width:66px!important;max-width:66px!important;}
+  .app-shell.admin-mode > .main-panel, .app-shell.admin-mode .main-panel {padding:7px!important;}
+  #adminPage .admin-workspace {padding:7px!important;}
+  #adminPage .panel-card {padding:8px!important;}
+  #adminPage button {font-size:11px!important;}
+}
+
+
+/* Admin/student navigation visibility fix on phones and tablets only.
+   Overrides responsive .nav display rules that could defeat the .hidden class. */
+@media (max-width: 760px) {
+  .app-shell.admin-mode .sidebar .student-only,
+  .app-shell.admin-mode .sidebar button[data-page="dashboard"],
+  .app-shell.admin-mode .sidebar button[data-page="reading"],
+  .app-shell.admin-mode .sidebar button[data-page="speaking"],
+  .app-shell.admin-mode .sidebar button[data-page="progress"],
+  .app-shell.admin-mode .sidebar button[data-page="profile"] {
+    display: none !important;
+  }
+  .app-shell:not(.admin-mode) .sidebar .admin-only {
+    display: none !important;
+  }
+}
 </style></head>
 <body>
 <div class="login-screen" id="loginScreen"><div class="login-layout">
@@ -511,12 +1027,12 @@ body{background:#e8ecef;color:#27313d}
 <div class="app-shell">
  <aside class="sidebar">
   <div class="brand">R.E.A.P<span>.</span></div><div class="nav-label">Learning Menu</div>
-  <button class="nav student-only active" data-page="dashboard" onclick="go('dashboard',this)"><span class="ico">⌂</span>Dashboard</button>
-  <button class="nav student-only" data-page="reading" onclick="go('reading',this)"><span class="ico">▤</span>Reading Skills</button>
-  <button class="nav student-only" data-page="speaking" onclick="go('speaking',this)"><span class="ico">◉</span>Listening Skills</button>
-  <button class="nav student-only" data-page="progress" onclick="go('progress',this)"><span class="ico">▥</span>My Progress</button>
-  <button class="nav student-only" data-page="profile" onclick="go('profile',this)"><span class="ico">◉</span>My Profile</button>
-  <button class="nav admin-only hidden" data-page="admin" onclick="go('admin',this)"><span class="ico">♙</span>Admin Control Panel</button>
+  <button class="nav student-only active" data-page="dashboard" onclick="go('dashboard',this)"><span class="ico">⌂</span title="Dashboard" aria-label="Dashboard">Dashboard</button>
+  <button class="nav student-only" data-page="reading" onclick="go('reading',this)"><span class="ico">▤</span title="Reading Skills" aria-label="Reading Skills">Reading Skills</button>
+  <button class="nav student-only" data-page="speaking" onclick="go('speaking',this)"><span class="ico">◉</span title="Listening Skills" aria-label="Listening Skills">Listening Skills</button>
+  <button class="nav student-only" data-page="progress" onclick="go('progress',this)"><span class="ico">▥</span title="My Progress" aria-label="My Progress">My Progress</button>
+  <button class="nav student-only" data-page="profile" onclick="go('profile',this)"><span class="ico">◉</span title="My Profile" aria-label="My Profile">My Profile</button>
+  <button class="nav admin-only hidden" data-page="admin" onclick="go('admin',this)"><span class="ico">♙</span title="Admin Control Panel" aria-label="Admin Control Panel">Admin Control Panel</button>
   <div class="admin-sidebar-subnav admin-only hidden" id="adminSidebarSubnav" aria-label="Admin navigation">
    <button type="button" class="admin-side-link active" onclick="showAdminSection('createAccount',this)"><span>＋</span> Create Account</button>
    <button type="button" class="admin-side-link" onclick="showAdminSection('manageAccounts',this)"><span>♙</span> Manage Accounts</button>
@@ -533,7 +1049,7 @@ body{background:#e8ecef;color:#27313d}
   <div class="content-grid"><div class="main-content">
    <section class="page active" id="dashboardPage">
     <div class="section-heading"><div><h2>Your Learning Modules</h2><p>Choose a skill to practice and improve.</p></div><input class="search" id="moduleSearch" placeholder="⌕  Search modules..." oninput="filterModules()"></div>
-    <div class="module-tabs"><button class="module-tab active" onclick="moduleFilter('all',this)">All Modules</button><button class="module-tab" onclick="moduleFilter('reading',this)">Reading Skills</button><button class="module-tab" onclick="moduleFilter('speaking',this)">Listening Skills</button></div>
+    <div class="module-tabs"><button class="module-tab active" onclick="moduleFilter('all',this)">All Modules</button><button class="module-tab" onclick="moduleFilter('reading',this)" title="Reading Skills" aria-label="Reading Skills">Reading Skills</button><button class="module-tab" onclick="moduleFilter('speaking',this)" title="Listening Skills" aria-label="Listening Skills">Listening Skills</button></div>
     <div class="cards" id="moduleCards">
      <article class="module-card" data-kind="reading"><div class="module-icon">📖</div><h3>Reading Comprehension</h3><p>Read short passages and practice identifying main ideas and supporting details.</p><div class="module-meta"><b>Progress</b><span id="readCardPct">Not started</span></div><div class="tinybar"><span id="readCardBar" style="width:0%"></span></div><div class="module-bottom"><small>50 modules · CEFR A1–C1</small><button class="outline" onclick="go('reading')">Open Module</button></div></article>
      <article class="module-card" data-kind="speaking"><div class="module-icon">🎧</div><h3>Conversation with REAP-Bot</h3><p>Talk with your animated REAP-Bot, respond to prompts, and practise everyday English conversation.</p><div class="module-meta"><b>Progress</b><span id="speakCardPct">Not started</span></div><div class="tinybar"><span id="speakCardBar" style="width:0%"></span></div><div class="module-bottom"><small>Voice or text · Interactive</small><button class="outline" onclick="go('speaking')">Start Talking</button></div></article>
@@ -544,7 +1060,7 @@ body{background:#e8ecef;color:#27313d}
    </section>
    <section class="page" id="readingPage">
     <div class="page-title"><div><h2>📖 Reading Skills Library</h2><p>Select a reading module you would like to train.</p></div><span class="tag">50 READING MODULES</span></div>
-    <div id="readingPicker" class="panel-card"><div class="picker-toolbar"><h3>Choose a CEFR Reading Level</h3><span class="tag">50 MODULES</span></div><p class="level-intro">Choose your proficiency level first. The ten assigned modules will appear below.</p><div id="readingLevelButtons" class="level-selector"></div><div id="readingModuleCards" class="level-module-panel" hidden></div></div>
+    <div id="readingPicker" class="panel-card"><div class="picker-toolbar"><h3>Choose a CEFR Reading Level</h3><span class="tag">50 MODULES</span></div><p class="level-intro">Choose your proficiency level first. The ten assigned modules will appear below.</p><label class="cefr-mobile-filter" for="readingLevelFilter">Filter by CEFR level<select id="readingLevelFilter" onchange="selectReadingLevel(this.value, null)"><option value="CEFR A1">CEFR A1</option><option value="CEFR A2">CEFR A2</option><option value="CEFR B1">CEFR B1</option><option value="CEFR B2">CEFR B2</option><option value="CEFR C1">CEFR C1</option></select></label><div id="readingLevelButtons" class="level-selector"></div><div id="readingModuleCards" class="level-module-panel" hidden></div></div>
     <div id="readingPractice" class="reading-practice" hidden>
      <div class="picker-toolbar"><button class="back-button" type="button" onclick="showReadingPicker()">← All Reading Modules</button><span class="reading-module-meta" id="readingSelectedLabel"></span></div>
      <div class="panel-card"><div id="readingModuleContent"></div></div>
@@ -557,14 +1073,14 @@ body{background:#e8ecef;color:#27313d}
    </section>
    <section class="page" id="speakingPage">
      <div class="page-title"><div><h2>🤖 Listening Skills Module</h2><p>Talk naturally with your animated REAP-Bot. It speaks, listens, and responds to you.</p></div><span class="tag">50 LISTENING MODULES</span></div>
-     <div id="speakingPicker" class="panel-card"><div class="picker-toolbar"><h3>Choose a CEFR Listening Level</h3><span class="tag">50 MODULES</span></div><p class="level-intro">Choose your proficiency level first. The ten assigned listening modules will appear below.</p><div id="speakingLevelButtons" class="level-selector"></div><div id="speakingTopicCards" class="level-module-panel" hidden></div></div>
+     <div id="speakingPicker" class="panel-card"><div class="picker-toolbar"><h3>Choose a CEFR Listening Level</h3><span class="tag">50 MODULES</span></div><p class="level-intro">Choose your proficiency level first. The ten assigned listening modules will appear below.</p><label class="cefr-mobile-filter" for="speakingLevelFilter">Filter by CEFR level<select id="speakingLevelFilter" onchange="selectSpeakingLevel(this.value, null)"><option value="CEFR A1">CEFR A1</option><option value="CEFR A2">CEFR A2</option><option value="CEFR B1">CEFR B1</option><option value="CEFR B2">CEFR B2</option><option value="CEFR C1">CEFR C1</option></select></label><div id="speakingLevelButtons" class="level-selector"></div><div id="speakingTopicCards" class="level-module-panel" hidden></div></div>
      <div id="speakingPractice" class="speaking-practice" hidden>
       <div class="picker-toolbar"><button class="back-button" type="button" onclick="showSpeakingPicker()">← All Listening Areas</button><span class="reading-module-meta" id="speakingSelectedLabel"></span></div>
      <div class="speaking-layout">
       <div class="chat-card">
        <div class="chat-top"><div class="bot-face">🤖</div><div><b>REAP-Bot • Your Speaking Buddy</b><small>Animated voice conversation</small></div></div>
        <div class="chat-window" id="chatWindow"><div class="bubble-msg bot-msg">Hi there! I'm REAP-Bot. Press Start Conversation and I'll speak with you. 😊</div></div>
-       <div class="chat-compose"><input id="chatInput" placeholder="Type your response here..." onkeydown="if(event.key==='Enter')sendMessage()"><button onclick="sendMessage()">Send</button></div>
+       <div class="listening-turn-prompt" id="listeningTurnPrompt" aria-live="polite"><span class="turn-prompt-copy">🤖 REAP-Bot is speaking. Your turn prompt will appear after the question.</span><button type="button" id="answerSignalBtn" onclick="signalReadyToAnswer()" disabled>🎙 Your turn — Tap to answer</button></div><div class="chat-compose"><input id="chatInput" placeholder="Type your response here..." onkeydown="if(event.key==='Enter')sendMessage()"><button onclick="sendMessage()">Send</button></div>
       </div>
       <div class="conversation-side">
        <div class="robot-stage"><div class="robot-avatar human-avatar" id="robotAvatar" role="img" aria-label="Animated friendly human character representing REAP-Bot"><div class="human-hair"></div><div class="robot-head"><div class="robot-eyes"><i class="robot-eye"></i><i class="robot-eye"></i></div><div class="robot-mouth"></div></div><div class="robot-neck"></div><div class="robot-arm left"></div><div class="robot-arm right"></div><div class="robot-body"></div></div><div class="robot-caption" id="robotCaption">Ready to practice with you!</div></div>
@@ -600,10 +1116,15 @@ body{background:#e8ecef;color:#27313d}
       <div class="evaluation-actions"><button type="button" onclick="speakCoachFeedback()">🔊 Listen to My Feedback</button><button type="button" class="secondary" onclick="practiseCoachTip()">🎯 Practise My Improvement</button><button type="button" class="secondary" onclick="startAnotherConversation()">Start Another Conversation</button></div>
       <p class="evaluation-privacy">Your coaching report is saved in this browser for your learning record. Feedback is based on the conversation transcript; pronunciation and speaking tone cannot be reliably graded from browser speech-to-text.</p>
      </section>
-     <div class="notice">Voice conversation uses your browser's speech recognition and speech synthesis. Allow microphone access when prompted. For best results, use an updated Chrome browser over HTTPS or localhost. Topic scenarios and guided prompts are built into this practice tool. English has broader conversational follow-ups; Spanish, Japanese, Korean, and Chinese include translated scenario prompts, while additional languages depend on your browser's installed speech voices and recognition support. This is a speaking-practice tool, not a live AI translator or human tutor.</div>
+     
     </section>
    <section class="page" id="progressPage">
     <div class="page-title"><div><h2>My Progress</h2><p>Review your latest reading and speaking activities.</p></div></div>
+    <div class="panel-card cefr-progress-card">
+     <h3 style="margin-top:0">CEFR Progress by Skill</h3>
+     <p class="level-intro">Track your completed modules and reading assessment results separately for every CEFR level.</p>
+     <div id="cefrProgressByLevel" class="cefr-progress-grid"></div>
+    </div>
     <div class="panel-card"><h3 style="margin-top:0">Skill Summary</h3><div class="progress-row"><div class="module-meta"><b>Reading Skills</b><span id="readingProgressLabel">Not started</span></div><div class="tinybar"><span id="readingProgressBar" style="width:0%"></span></div></div><div class="progress-row"><div class="module-meta"><b>Listening Skills</b><span id="speakingProgressLabel">Start a conversation</span></div><div class="tinybar"><span id="speakingProgressBar" style="width:0%"></span></div></div></div>
     <div class="panel-card"><div class="progress-history-head"><div><h3 style="margin:0">REAP-Bot Speaking &amp; Coaching History</h3><p class="muted" style="font-size:12px;margin:5px 0 0">Every completed speaking practice is recorded with its CEFR level and your personal coaching feedback.</p></div><span class="tag" id="coachHistoryCount">0 practices</span></div><div class="progress-history-filters"><label>Practice level<select id="coachHistoryLevel" onchange="renderCoachHistory()"><option value="all">All CEFR levels</option><option>CEFR A1</option><option>CEFR A2</option><option>CEFR B1</option><option>CEFR B2</option><option>CEFR C1</option></select></label><label>Practice area<select id="coachHistoryTopic" onchange="renderCoachHistory()"><option value="all">All practice areas</option></select></label><label>Show activity<select id="coachHistoryType" onchange="renderCoachHistory()"><option value="all">All activity</option><option value="feedback">Coaching feedback</option><option value="transcript">Conversation transcript</option></select></label></div><div id="coachHistoryList" class="coach-history-list"><div class="active-empty">Your completed REAP-Bot practices will appear here.</div></div></div>
     <div class="panel-card"><h3 style="margin-top:0">Other Activity</h3><div class="table-wrap"><table><thead><tr><th>Module</th><th>Result</th><th>Completion</th></tr></thead><tbody id="historyRows"></tbody></table></div></div>
@@ -719,7 +1240,7 @@ body{background:#e8ecef;color:#27313d}
       <div class="panel-card export-card"><div class="export-icon">📊</div><h3>Export Student Progress</h3><p>Generate a spreadsheet-compatible CSV containing student account details and their available reading and speaking progress. Instructor and administrator accounts are excluded.</p><button type="button" onclick="exportProgressCSV()">⬇ Export Student Progress CSV</button></div>
      </section>
     </div>
-    <div class="notice">R.E.A.P. uses Firebase Authentication and Cloud Firestore for shared account profiles and learning progress. Keep Firestore Security Rules enabled and restrict administrator access to authorized accounts.</div>
+    
 
    </section>
   </div>
@@ -962,6 +1483,25 @@ function showAdminSection(section,btn){
 function toggleNavigation(){const shell=document.querySelector('.app-shell');shell.classList.toggle('nav-collapsed');const b=document.querySelector('.nav-toggle');if(b)b.textContent=shell.classList.contains('nav-collapsed')?'☰ Show Menu':'☰ Hide Menu';}
 function moduleFilter(kind,btn){document.querySelectorAll('.module-tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.module-card').forEach(c=>c.classList.toggle('hidden',kind!=='all'&&c.dataset.kind!==kind));}
 function filterModules(){let q=document.getElementById('moduleSearch').value.toLowerCase();document.querySelectorAll('.module-card').forEach(c=>c.classList.toggle('hidden',!c.innerText.toLowerCase().includes(q)));}
+function renderCefrProgress(){
+ const host=document.getElementById('cefrProgressByLevel');if(!host||!user)return;
+ const levels=['CEFR A1','CEFR A2','CEFR B1','CEFR B2','CEFR C1'];
+ const readingDone=user.readingModules||{},listeningDone=user.speakingModules||{};
+ host.innerHTML=levels.map(level=>{
+  const readItems=readingModules.map((m,i)=>({m,i})).filter(x=>x.m.level===level);
+  const listenItems=speakingAreas.filter(x=>x[3]===level);
+  const readFinished=readItems.filter(x=>readingDone[x.i]!==undefined).length;
+  const listenFinished=listenItems.filter(x=>!!listeningDone[x[0]]).length;
+  const readPct=readItems.length?Math.round(readFinished/readItems.length*100):0;
+  const listenPct=listenItems.length?Math.round(listenFinished/listenItems.length*100):0;
+  const readScores=readItems.filter(x=>readingDone[x.i]!==undefined).map(x=>Number(readingDone[x.i])||0);
+  const avg=readScores.length?Math.round(readScores.reduce((a,b)=>a+b,0)/readScores.length):null;
+  return `<div class="cefr-progress-item"><h4>${level}</h4>
+   <div class="cefr-progress-skill"><div class="module-meta"><b>📖 Reading Skills</b><span>${readFinished}/${readItems.length} finished · ${readPct}%</span></div><div class="tinybar"><span style="width:${readPct}%"></span></div><div class="cefr-progress-note">${avg===null?'No reading assessment completed yet':'Average reading score: '+avg+'%'}</div></div>
+   <div class="cefr-progress-skill"><div class="module-meta"><b>🎧 Listening Skills</b><span>${listenFinished}/${listenItems.length} finished · ${listenPct}%</span></div><div class="tinybar"><span style="width:${listenPct}%"></span></div><div class="cefr-progress-note">Completed topic-based conversations</div></div>
+  </div>`;
+ }).join('');
+}
 function refresh(){
  if(!user)return;
  if(user.role==='admin'){
@@ -974,22 +1514,29 @@ function refresh(){
   return;
  }
  let read=user.reading??null,chats=user.chats||0;
- let speakPct=Math.min(100,chats*10),overall=Math.round(((read||0)+speakPct)/2);
- document.getElementById('readCardPct').textContent=read===null?'Not started':read+'%';
- document.getElementById('readCardBar').style.width=(read||0)+'%';
- document.getElementById('speakCardPct').textContent=chats?chats+' conversations':'Not started';
+ let readDone=Object.keys(user.readingModules||{}).length;
+ let listenDone=Object.values(user.speakingModules||{}).filter(Boolean).length;
+ let readPct=Math.round(readDone/Math.max(1,readingModules.length)*100);
+ let listenTotal=speakingAreas.length, speakPct=Math.round(listenDone/Math.max(1,listenTotal)*100);
+ let overall=Math.round((readPct+speakPct)/2);
+ document.getElementById('readCardPct').textContent=readDone+'/'+readingModules.length+' modules';
+ document.getElementById('readCardBar').style.width=readPct+'%';
+ document.getElementById('speakCardPct').textContent=listenDone+'/'+listenTotal+' modules';
+
  document.getElementById('speakCardBar').style.width=speakPct+'%';
  document.getElementById('overallPct').textContent=overall+'%';
  document.getElementById('progressRing').style.background=`conic-gradient(var(--purple) 0 ${overall}%,#e3e3ed ${overall}% 100%)`;
- document.getElementById('rightReading').textContent=read===null?'Assessment not yet completed':'Latest score: '+read+'%';
- document.getElementById('rightReadingBar').style.width=(read||0)+'%';
- document.getElementById('rightSpeaking').textContent=chats?chats+' conversation turns':'No conversations yet';
+ document.getElementById('rightReading').textContent=readDone+'/'+readingModules.length+' modules finished';
+ document.getElementById('rightReadingBar').style.width=readPct+'%';
+ document.getElementById('rightSpeaking').textContent=listenDone+'/'+listenTotal+' modules finished';
  document.getElementById('rightSpeakingBar').style.width=speakPct+'%';
- document.getElementById('readingProgressLabel').textContent=read===null?'Not started':read+'% score';
- document.getElementById('readingProgressBar').style.width=(read||0)+'%';
- document.getElementById('speakingProgressLabel').textContent=chats?chats+' conversation turns':'Start a conversation';
+ document.getElementById('readingProgressLabel').textContent=readDone+'/'+readingModules.length+' modules · '+readPct+'%';
+ document.getElementById('readingProgressBar').style.width=readPct+'%';
+ document.getElementById('speakingProgressLabel').textContent=listenDone+'/'+listenTotal+' modules · '+speakPct+'%';
+
  document.getElementById('speakingProgressBar').style.width=speakPct+'%';
- document.getElementById('historyRows').innerHTML=`<tr><td>Reading comprehension</td><td>${read===null?'—':read+'%'}</td><td>${read===null?'Not started':'Completed'}</td></tr><tr><td>REAP-Bot conversation</td><td>${chats} turns</td><td>${chats?'In progress':'Not started'}</td></tr>`;
+ document.getElementById('historyRows').innerHTML=`<tr><td>Reading Skills</td><td>${readDone}/${readingModules.length} modules</td><td>${readDone?'In progress':'Not started'}</td></tr><tr><td>Listening Skills</td><td>${listenDone}/${listenTotal} modules</td><td>${listenDone?'In progress':'Not started'}</td></tr>`;
+ renderCefrProgress();
  renderCoachHistory();
  let readLine=read===null?0:read;
  document.getElementById('readChart').setAttribute('d',`M35 165 C110 160 130 150 190 130 S280 110 330 100 S440 ${165-readLine*1.1} 500 ${165-readLine*1.25} S570 ${165-readLine*1.3} 610 ${165-readLine*1.3}`);
@@ -1051,28 +1598,65 @@ let readingModules=[
 ];
 function renderReadingModule(){
  const idx=activeReadingIndex,m=readingModules[idx];
- document.getElementById('readingModuleContent').innerHTML='<div class="reading-module-meta">'+m.level+' · Module '+(idx+1)+' of '+readingModules.length+'</div><h3>'+m.title+'</h3><div class="reading-text">'+m.text+'</div><p class="reading-module-meta"><b>Reading strategy:</b> Identify the main idea, scan for supporting details, and use context to understand meaning.</p>';
- document.getElementById('readingQuestions').innerHTML=m.qs.map((q,i)=>'<div class="quiz-q"><b>'+(i+1)+'. '+q[0]+'</b>'+q[1].map((a,j)=>'<label class="choice"><input type="radio" name="rq'+i+'" value="'+j+'"> '+a+'</label>').join('')+'</div>').join('');
- document.getElementById('readingResult').textContent='';
+ const completed=isReadingModuleFinished(idx);
+ document.getElementById('readingModuleContent').innerHTML=
+  '<div class="reading-module-meta">'+safe(m.level)+' · Module '+(idx+1)+' of '+readingModules.length+'</div>'+
+  '<h3>'+safe(m.title)+'</h3><div class="reading-text">'+m.text+'</div>'+
+  '<p class="reading-module-meta"><b>Reading strategy:</b> Identify the main idea, scan for supporting details, and use context to understand meaning.</p>'+
+  '<div class="module-finish-actions"><span class="module-finish-mark '+(completed?'':'pending')+'">'+(completed?'✓ FINISHED':'○ NOT FINISHED')+'</span></div>';
+ document.getElementById('readingQuestions').innerHTML=m.qs.map((q,i)=>{
+  const order=q[1].map((_,j)=>j);
+  for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}
+  return '<div class="quiz-q"><b>'+(i+1)+'. '+q[0]+'</b>'+order.map(j=>'<label class="choice"><input type="radio" name="rq'+i+'" value="'+j+'"> '+q[1][j]+'</label>').join('')+'</div>';
+ }).join('');
+ const result=document.getElementById('readingResult');
+ result.textContent=completed?'✓ This module has already been completed. You may retake it to update your score.':'';
+ result.className='result '+(completed?'good':'');
 }
 let activeReadingIndex=0;
+let activeReadingLevel='CEFR A1';
+function isReadingModuleFinished(index){
+ return !!((user?.readingModules&&user.readingModules[index]!==undefined)||
+           (user?.readingModuleFinished&&user.readingModuleFinished[index]===true));
+}
 function initReadingModules(){
  const buttons=document.getElementById('readingLevelButtons'),cards=document.getElementById('readingModuleCards');if(!buttons||!cards)return;
  const levels=['CEFR A1','CEFR A2','CEFR B1','CEFR B2','CEFR C1'];
  buttons.innerHTML=levels.map((level,i)=>`<button type="button" class="level-button ${i===0?'active':''}" onclick="selectReadingLevel('${level}',this)">${level}<small>10 modules</small></button>`).join('');
  selectReadingLevel('CEFR A1',buttons.querySelector('.level-button'));
 }
-function selectReadingLevel(level,btn){document.querySelectorAll('#readingLevelButtons .level-button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');const cards=document.getElementById('readingModuleCards');const items=readingModules.map((m,i)=>({m,i})).filter(x=>x.m.level===level);cards.hidden=false;cards.innerHTML=`<section class="cefr-group"><h3 class="cefr-heading">${level} · ${items.length} Reading Modules</h3><div class="module-picker">${items.map(({m,i})=>`<button type="button" class="picker-card" onclick="openReadingModule(${i})"><span class="picker-icon">📖</span><span><b>${safe(m.title)}</b><small>${level} · Reading passage · 10 questions</small></span></button>`).join('')}</div></section>`;}
-
-function showReadingPicker(){document.getElementById('readingPicker').hidden=false;document.getElementById('readingPractice').hidden=true;}
+function selectReadingLevel(level,btn){
+ activeReadingLevel=level;
+ const mobileFilter=document.getElementById('readingLevelFilter');if(mobileFilter)mobileFilter.value=level;
+ document.querySelectorAll('#readingLevelButtons .level-button').forEach(x=>x.classList.remove('active'));
+ const activeButton=btn||Array.from(document.querySelectorAll('#readingLevelButtons .level-button')).find(x=>x.textContent.includes(level));
+ if(activeButton)activeButton.classList.add('active');
+ const cards=document.getElementById('readingModuleCards');
+ const items=readingModules.map((m,i)=>({m,i})).filter(x=>x.m.level===level);
+ cards.hidden=false;
+ cards.innerHTML=`<section class="cefr-group"><h3 class="cefr-heading">${level} · ${items.length} Reading Modules</h3><div class="module-picker">${items.map(({m,i})=>{
+  const score=user?.readingModules?.[i];
+  const done=score!==undefined&&score!==null;
+  return `<button type="button" class="picker-card ${done?'module-completed':''}" onclick="openReadingModule(${i})" aria-label="${safe(m.title)}${done?', finished, score '+score+' percent':''}">
+   <span class="picker-icon">${done?'📖':'📖'}</span>
+   <span><b>${safe(m.title)}</b><span class="module-status">${done?'✓ FINISHED':'Not yet finished'}</span><small>${level} · Reading passage · 10 questions</small></span>
+   <strong class="module-score">${done?Math.round(Number(score)/10)+'/'+m.qs.length:'—'}</strong></button>`;
+ }).join('')}</div></section>`;
+}
+function showReadingPicker(){
+ document.getElementById('readingPicker').hidden=false;
+ document.getElementById('readingPractice').hidden=true;
+ selectReadingLevel(activeReadingLevel);
+}
 function openReadingModule(index){activeReadingIndex=index;document.getElementById('readingPicker').hidden=true;document.getElementById('readingPractice').hidden=false;document.getElementById('readingSelectedLabel').textContent=readingModules[index].title;renderReadingModule();}
 initReadingModules();
 function gradeReading(){
  if(user?.role!=='student'){document.getElementById('readingResult').textContent='Sign in with a student account to submit this activity.';return;}
  const idx=activeReadingIndex,m=readingModules[idx];let score=0;
  for(let i=0;i<m.qs.length;i++){const x=document.querySelector('input[name="rq'+i+'"]:checked');if(!x){document.getElementById('readingResult').textContent='Please answer all questions first.';document.getElementById('readingResult').className='result bad';return;}if(Number(x.value)===m.qs[i][2])score++;}
- const pct=Math.round(score/m.qs.length*100);user.reading=pct;user.readingModules=user.readingModules||{};user.readingModules[idx]=pct;save();refresh();
- const out=document.getElementById('readingResult');out.textContent='You scored '+score+' out of '+m.qs.length+' ('+pct+'%). '+(pct===100?'Excellent work!':pct>=67?'Good effort! Review the passage and continue.':'Keep practising. Read the passage again and retry.');out.className='result '+(pct>=67?'good':'bad');
+ const pct=Math.round(score/m.qs.length*100);user.reading=pct;user.readingModules=user.readingModules||{};user.readingModules[idx]=pct;user.readingModuleFinished=user.readingModuleFinished||{};user.readingModuleFinished[idx]=true;save();refresh();renderReadingModule();
+ selectReadingLevel(m.level);
+ const out=document.getElementById('readingResult');out.textContent='✓ FINISHED — You scored '+score+' out of '+m.qs.length+' ('+pct+'%). '+(pct===100?'Excellent work!':pct>=67?'Good effort! Review the passage and continue.':'Keep practising. Read the passage again and retry.');out.className='result '+(pct>=67?'good':'bad');
 }
 let reapConversationLog=[],reapConversationStartedAt=null,reapConversationEndedAt=null;
 function addBubble(text,who){
@@ -1187,18 +1771,42 @@ function sayRobot(text,thenListen=true){
  utterance.onend=()=>{
    robotSpeaking=false;setAvatarMood(voiceActive&&!micMuted?'listening':'ready');
    if(voiceActive&&!micMuted){
-     document.getElementById('micStatus').textContent='🎙 Your turn! I’m listening.';
-     if(thenListen&&!recognition)listenAgain();
+     document.getElementById('micStatus').textContent='🎙 Your turn! Tap “Your turn — Tap to answer” when you are ready.';
+     showAnswerSignal(true);
    }
  };
  utterance.onerror=()=>{
    robotSpeaking=false;setAvatarMood(voiceActive&&!micMuted?'listening':'ready');
-   if(voiceActive&&!micMuted&&!recognition)listenAgain();
+   if(voiceActive&&!micMuted)showAnswerSignal(true);
  };
  speechSynthesis.speak(utterance);
 }
+
+function showAnswerSignal(show){
+ const btn=document.getElementById('answerSignalBtn');
+ const prompt=document.getElementById('listeningTurnPrompt');
+ if(!btn||!prompt)return;
+ btn.disabled=!show;
+ btn.classList.toggle('ready-to-answer',!!show);
+ prompt.classList.toggle('awaiting-answer',!!show);
+ const copy=prompt.querySelector('.turn-prompt-copy');
+ if(copy)copy.textContent=show?'🤖 REAP-Bot has finished speaking. Tap the button when you are ready to answer.':'🤖 REAP-Bot is speaking. Your turn prompt will appear after the question.';
+}
+function signalReadyToAnswer(){
+ if(!voiceActive){
+  document.getElementById('micStatus').textContent='Press Start Conversation first. Then tap the answer signal after REAP-Bot speaks.';
+  return;
+ }
+ showAnswerSignal(false);
+ const status=document.getElementById('micStatus');
+ status.textContent='🎙 Listening now. Speak clearly when you are ready.';
+ if(micMuted){micMuted=false;updateVoiceUI();}
+ if(!recognition)listenAgain();
+}
+
 async function startVoiceConversation(){
  if(permissionPending)return;
+ showAnswerSignal(false);
  if(voiceActive){
   if(micMuted){micMuted=false;updateVoiceUI();listenAgain();}
   else sayRobot('I’m here and ready! What would you like to tell me?',true);
@@ -1235,6 +1843,7 @@ async function startVoiceConversation(){
  }finally{permissionPending=false;startBtn.disabled=false;updateVoiceUI();}
 }
 function stopVoiceConversation(){
+ showAnswerSignal(false);
  setAvatarMood('ready');voiceActive=false;micMuted=false;robotSpeaking=false;stopListening();
  if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;}
  if('speechSynthesis'in window)speechSynthesis.cancel();
@@ -1359,7 +1968,19 @@ function finishConversation(){
  const hadConversation=reapConversationLog.some(x=>x.speaker==='student');
  reapConversationEndedAt=Date.now();stopVoiceConversation();
  if(!hadConversation){document.getElementById('micStatus').textContent='Have a conversation with REAP-Bot first. Your personal speaking review will appear when you finish.';return;}
+ if(user?.role==='student'){
+  user.speakingModules=user.speakingModules||{};
+  user.speakingModules[selectedTopic]=true;
+  user.speakingModuleLevels=user.speakingModuleLevels||{};
+  user.speakingModuleLevels[selectedTopic]=selectedSpeakingLevel||'CEFR A1';
+ }
  const report=buildStudentCoachingReport();
+ if(user?.role==='student'){
+  user.speakingModuleScores=user.speakingModuleScores||{};
+  user.speakingModuleScores[selectedTopic]=report.overallScore;
+  save();
+  refresh();
+ }
  const duration=reapConversationStartedAt?Math.max(1,Math.round((reapConversationEndedAt-reapConversationStartedAt)/60000)):0;
  document.getElementById('evaluationSummary').innerHTML='<div><b>'+safe(report.level)+'</b><small>'+safe(report.levelLabel)+' · selected level</small></div><div><b>'+report.overallScore+'/100</b><small>'+safe(report.performanceBand)+'</small></div><div><b>'+report.turnCount+'</b><small>Student responses</small></div><div><b>'+safe(report.topic)+'</b><small>Selected practice area</small></div>';
  document.getElementById('coachFeedback').innerHTML=
@@ -1422,12 +2043,13 @@ function initSpeakingAreas(){
 }
 function selectSpeakingLevel(level,btn){
  selectedSpeakingLevel=level;
+ const mobileFilter=document.getElementById('speakingLevelFilter');if(mobileFilter)mobileFilter.value=level;
  document.querySelectorAll('#speakingLevelButtons .level-button').forEach(x=>x.classList.remove('active'));
  if(btn)btn.classList.add('active');
  const cards=document.getElementById('speakingTopicCards');
  const items=speakingAreas.filter(x=>x[3]===level);
  cards.hidden=false;
- cards.innerHTML=`<section class="cefr-group"><h3 class="cefr-heading">${level} · ${items.length} Listening Modules</h3><div class="module-picker">${items.map(([key,label,ico])=>`<button type="button" class="picker-card" onclick="openSpeakingArea('${key}','${level}')"><span class="picker-icon">${ico}</span><span><b>${safe(label)}</b><small>${level} · Guided REAP-Bot conversation</small></span></button>`).join('')}</div></section>`;
+ cards.innerHTML=`<section class="cefr-group"><h3 class="cefr-heading">${level} · ${items.length} Listening Modules</h3><div class="module-picker">${items.map(([key,label,ico])=>{const done=!!(user?.speakingModules&&user.speakingModules[key]);const score=user?.speakingModuleScores?.[key];return `<button type="button" class="picker-card ${done?'module-completed':''}" onclick="openSpeakingArea('${key}','${level}')"><span class="picker-icon">${ico}</span><span><b>${safe(label)}</b><span class="module-status">${done?'✓ FINISHED':'Not yet finished'}</span><small>${level} · Guided REAP-Bot conversation</small></span><strong class="module-score">${done?(score!==undefined?Math.round(Number(score)/10)+'/10':'✓'):'—'}</strong></button>`;}).join('')}</div></section>`;
 }
 function showSpeakingPicker(){document.getElementById('speakingPicker').hidden=false;document.getElementById('speakingPractice').hidden=true;if(voiceActive)stopVoiceConversation();const active=document.querySelector('#speakingLevelButtons .level-button.active');if(!active)selectSpeakingLevel('CEFR A1',document.querySelector('#speakingLevelButtons .level-button'));}
 function openSpeakingArea(key,level){if(level)selectedSpeakingLevel=level;selectConversationTopic(key);document.getElementById('speakingPicker').hidden=true;document.getElementById('speakingPractice').hidden=false;const area=speakingAreas.find(x=>x[0]===key);document.getElementById('speakingSelectedLabel').textContent=area?area[1]:'Speaking practice';document.getElementById('conversationTopic').value=key;startTopic(key);}
@@ -1518,7 +2140,19 @@ Object.assign(multilingualPrompts.en,{
 });
 const localizedGreetings={en:'Hello! I’m REAP-Bot. Let’s practise together.',es:'¡Hola! Soy REAP-Bot. Practiquemos juntos.',ja:'こんにちは！REAP-Botです。一緒に会話を練習しましょう。',ko:'안녕하세요! 저는 REAP-Bot입니다. 함께 대화 연습을 해 봐요.',zh:'你好！我是 REAP-Bot。我们一起练习对话吧。',fr:'Bonjour ! Je suis REAP-Bot. Entraînons-nous ensemble.',de:'Hallo! Ich bin REAP-Bot. Lass uns gemeinsam üben.',it:'Ciao! Sono REAP-Bot. Facciamo pratica insieme.',pt:'Olá! Eu sou o REAP-Bot. Vamos praticar juntos.',th:'สวัสดี! ฉันคือ REAP-Bot มาฝึกสนทนาด้วยกันนะ',fil:'Kumusta! Ako si REAP-Bot. Magsanay tayo sa pag-uusap.',id:'Halo! Saya REAP-Bot. Mari berlatih percakapan bersama.'};
 function languageBase(){return (document.getElementById('practiceLanguage')?.value||'en-US').split('-')[0].toLowerCase();}
-function getTopicOpening(key){const lang=languageBase();const greet=localizedGreetings[lang]||localizedGreetings.en;const questions=multilingualPrompts[lang]?.[key]||multilingualPrompts.en[key]||multilingualPrompts.en.life;return greet+' '+questions[0];}
+function getTopicOpening(key){
+ const lang=languageBase(),greet=localizedGreetings[lang]||localizedGreetings.en;
+ const questions=multilingualPrompts[lang]?.[key]||multilingualPrompts.en[key]||multilingualPrompts.en.life;
+ const area=speakingAreas.find(x=>x[0]===key);
+ const topicName=area?area[1]:(topicDescriptions[key]||'your selected topic');
+ const level=selectedSpeakingLevel||'CEFR A1';
+ const challenge=(typeof reapTopicChallenges!=='undefined'&&reapTopicChallenges[key])?reapTopicChallenges[key]:'';
+ const prompt=lang==='en'&&challenge?('Let’s discuss '+topicName+'. '+challenge+' What would you do, and why?'):(questions?.[0]||('Let’s discuss '+topicName+'. What do you already know or think about this topic?'));
+ const instruction=lang==='en'?'Please answer this question in your own words. I will ask follow-up questions about '+topicName+' at '+level+' level.':prompt;
+ const host=document.getElementById('chatWindow');
+ if(host)host.innerHTML='<div class="conversation-start-prompt"><b>'+safe(level)+' · '+safe(topicName)+'</b>'+safe(instruction)+'</div>';
+ return greet+' '+prompt;
+}
 function selectConversationTopic(key){selectedTopic=key;conversationContext.topic=key;const help=document.getElementById('topicHelp');if(help)help.textContent=topicDescriptions[key]||topicDescriptions.other;document.getElementById('otherTopicWrap').classList.toggle('hidden',key!=='other');}
 function changePracticeLanguage(){const lang=document.getElementById('practiceLanguage').value;const status=document.getElementById('micStatus');status.textContent='Practice language changed. Start or restart the conversation to apply the new speech-recognition language. Speech voices depend on the languages installed on this device.';if(voiceActive){stopVoiceConversation();}}
 function startTopic(key){if(document.getElementById('speakingPicker')){document.getElementById('speakingPicker').hidden=true;document.getElementById('speakingPractice').hidden=false;const area=speakingAreas.find(x=>x[0]===key);document.getElementById('speakingSelectedLabel').textContent=area?area[1]:'Speaking practice';}selectConversationTopic(key);if(key==='other'){const custom=document.getElementById('otherTopicInput').value.trim();if(!custom){document.getElementById('otherTopicInput').focus();return;}topicDescriptions.other='Talk about '+custom+'. Share your ideas and experiences.';multilingualPrompts.en.other=['Let’s talk about '+custom+'. What interests you most about this topic?','Can you share an example or experience related to '+custom+'?'];}selectedTopic=key;conversationContext.topic=key;conversationContext.recentQuestions=[];if(!voiceActive){startVoiceConversation();return;}sayRobot(getTopicOpening(key),true);}
@@ -1567,7 +2201,7 @@ function askFresh(candidates){
 function makeNaturalReply(raw){
  const localized=localizedReply(raw);if(localized)return localized;
  const t=raw.toLowerCase().trim();
- const topic=detectTopic(raw)||conversationContext.topic;
+ const topic=conversationContext.topic||selectedTopic||detectTopic(raw);
  const greeting=/^(hi|hello|hey|good morning|good afternoon|good evening|what's up|whats up)\b/.test(t);
  const thanks=/\b(thank you|thanks|thx)\b/.test(t);
  const goodbye=/\b(bye|goodbye|see you|gotta go|have to go)\b/.test(t);
@@ -1632,8 +2266,20 @@ function makeNaturalReply(raw){
  };
  if(topic){
   conversationContext.topic=topic;
-  const openings=["I see.","That sounds interesting.","I'm glad you're telling me about it.","Oh, I hadn't thought of it that way.","That gives me a better sense of it."];
-  return pickReply(openings)+' '+askFresh(followups[topic]||["What happened next?","How did that turn out?","What was that experience like for you?"]);
+  const openings=["I see.","That sounds interesting.","I'm glad you're telling me about it.","That gives me a better sense of it."];
+  const selectedArea=speakingAreas.find(x=>x[0]===topic);
+  const selectedName=selectedArea?selectedArea[1]:'the selected topic';
+  const level=selectedSpeakingLevel||'CEFR A1';
+  const topicNameLower=selectedName.toLowerCase();
+  const levelFollowups={
+   'CEFR A1':['Can you give one simple example related to '+topicNameLower+'?','Who is involved in '+topicNameLower+', and what do they do?','What do you like or find useful about '+topicNameLower+'?'],
+   'CEFR A2':['What usually happens during '+topicNameLower+'?','What would you do first in this situation, and why?','Can you describe a short experience related to '+topicNameLower+'?'],
+   'CEFR B1':['What are the main reasons for your approach to '+topicNameLower+'?','What problem might occur, and how would you respond?','What example or experience supports your opinion?'],
+   'CEFR B2':['What factors and stakeholder needs should be considered in '+topicNameLower+'?','What are the advantages and limitations of your proposed approach?','How would you justify your recommendation to a guest or colleague?'],
+   'CEFR C1':['How would you evaluate the wider implications of your approach to '+topicNameLower+'?','Which alternative strategy would you defend, and on what evidence?','How would you balance competing stakeholder interests when addressing '+topicNameLower+'?']
+  };
+  const candidates=[...(followups[topic]||[]),...levelFollowups[level]];
+  return pickReply(openings)+' '+askFresh(candidates);
  }
  // General replies stay conversational without quoting, copying, or restating the speaker's words.
  return pickReply([
@@ -1646,7 +2292,7 @@ function makeNaturalReply(raw){
  ]);
 }
 function sendMessage(fromSpeech=false){
- let input=document.getElementById('chatInput'),text=input.value.trim();if(!text)return;input.value='';addBubble(text,'user');
+ let input=document.getElementById('chatInput'),text=input.value.trim();if(!text)return;showAnswerSignal(false);input.value='';addBubble(text,'user');
  if(user?.role==='student'){user.chats=(user.chats||0)+1;save();refresh();}
  conversationContext.lastUserText=text;conversationContext.turns++;
  const reply=makeNaturalReply(text);
@@ -1719,7 +2365,7 @@ function resetStudentProgress(id){
  if(user?.role!=='admin')return;
  const target=db.find(x=>x.id===id&&x.role==='student');if(!target)return;
  if(!confirm('Clear all recorded progress for '+target.name+'?'))return;
- target.reading=null;target.readingModules={};target.chats=0;target.speakingModules={};save();refresh();
+ target.reading=null;target.readingModules={};target.readingModuleFinished={};target.chats=0;target.speakingModules={};target.speakingModuleScores={};save();refresh();
 }
 function exportProgressCSV(){
  if(user?.role!=='admin')return;
